@@ -7,15 +7,29 @@ import './util.vim' as util
 
 export class TreeWindow extends basewindow.BaseWindow
     var _tree: FT.FileTree
+    var _last_cwd: string
     var _pin_callbacks: dict<func>
 
     def new(this._on_left,
             this._CallbackSwitchFocus,
             this._CallbackExit,
             this._pin_callbacks)
-        this._tree = FT.FileTree.new(getcwd())
-        this._tree.ToggleDir(this._tree.root)
         this._helptext = util.GetTreeWindowHelp()
+    enddef
+
+
+    def Open(title: string = 'no title')
+        var cwd = getcwd()
+        if cwd !=# this._last_cwd
+            this._tree = FT.FileTree.new(cwd)
+            this._tree.ToggleDir(this._tree.root)
+            this._last_cwd = cwd
+            if !this.savestate->empty()
+                this.savestate.firstline = 1
+                this.savestate._curpos = 1
+            endif
+        endif
+        super.Open(title)
     enddef
 
 

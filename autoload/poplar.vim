@@ -27,6 +27,7 @@ var default_keys = {
     GO_TO_TOP:          'g',
     GO_TO_BOTTOM:       'G',
     EXIT:               '<esc>',
+    FZF:                '/',
     PIN_TOGGLE_HELP:    '?',
     PIN_OPEN:           '<cr>',
     PIN_OPEN_SPLIT:     'i',

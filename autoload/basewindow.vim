@@ -1,5 +1,7 @@
 vim9script
 
+import autoload './finder.vim'
+
 
 export class BaseWindow
     var _id = -1
@@ -51,6 +53,9 @@ export class BaseWindow
             else
                 return this._CallbackExit()
             endif
+        elseif !this._show_modify_mode && this._IsKey(key_norm, g:poplar.keys.FZF)
+            finder.Open(this._CallbackExit)
+            return true
         elseif !this._show_modify_mode && (key_norm == 'j' || key_norm ==? '<down>')
             var disp_len = this._show_help
                     ? this._helptext->len() + this._lines->len()

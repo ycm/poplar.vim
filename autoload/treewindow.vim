@@ -33,6 +33,11 @@ export class TreeWindow extends basewindow.BaseWindow
     enddef
 
 
+    def GetRoot(): string
+        return this._tree.root.path
+    enddef
+
+
     def Refresh()
         if g:poplar.showgit
             var branch = util.GetGitBranchName()

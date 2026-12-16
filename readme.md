@@ -35,6 +35,8 @@ The goal of Poplar is to provide a good-looking, minimally intrusive drop-in rep
 
 Poplar offers a filetree that also interacts nicely with a side-by-side **pinned items** menu, similar to NERDTree bookmarks or [harpoon](https://github.com/ThePrimeagen/harpoon/).
 
+Press `/` in either pane and start typing to find files under the current tree root. Use the arrow keys to choose a match, `Enter` to open it, or `Esc` to return to Poplar. This optional feature uses [fzf](https://github.com/junegunn/fzf) on your PATH and Vim's `+terminal` support. No extra Vim plugin is required.
+
 Except it's better than vanilla harpoon, since pinned files are dynamically refreshed. For example, if you pin `foo/bar.txt`, and rename `foo/` to `baz/`, Poplar will update the pinned item to `baz/bar.txt`. I think the side-by-side style is better than NERDTree bookmarks also.
 
 Of course Poplar supports the familiar filesystem operations from NERDTree: add, move, rename, delete, chmod, open, open tab, open split, change root, toggle hidden files, copy path, and running arbitrary system commands. Poplar can also show the `git status` of files in your working tree. It even tries to use `git mv` and `git rm` to rename and delete nodes when possible (you can disable this behavior).

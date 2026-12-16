@@ -71,6 +71,12 @@ paths.
 By default, `h` and `l` will let you switch between the filetree and the pin
 menu. Type `?` in either menu to show the current keys.
 
+Press `/` in either menu to run fzf inside the popup. Type to filter files
+under the current tree root, including files in collapsed directories. Use
+the arrow keys to select a match, then press <CR> to open it with |:drop|.
+Press <Esc> to return to the same menu. This requires |+terminal| and the
+fzf executable on PATH. The fzf.vim plugin is optional.
+
 To perform modifications to either window, you must press `m` (or whatever key
 you assigned to it). This brings the respective window into 'modify mode,'
 wherein you an use `a` to add a file/directory/pin, `d` to delete, or `m` to
@@ -207,6 +213,7 @@ The following are default keys: >
         GO_TO_TOP:          'g',
         GO_TO_BOTTOM:       'G',
         EXIT:               '<esc>',
+        FZF:                '/',
         PIN_TOGGLE_HELP:    '?',
         PIN_OPEN:           '<cr>',
         PIN_OPEN_SPLIT:     'i',

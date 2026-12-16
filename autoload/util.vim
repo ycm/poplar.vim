@@ -38,6 +38,7 @@ enddef
 export def GetTreeWindowHelp(): list<dict<any>>
     return [
         FormatHelp('toggle help',            g:poplar.keys.TREE_TOGGLE_HELP),
+        FormatHelp('find file with fzf',     g:poplar.keys.FZF),
         FormatHelp('switch to pin menu',     g:poplar.keys.SWITCH_WINDOW_R),
         FormatHelp('exit poplar',            g:poplar.keys.EXIT),
         FormatHelp('go to top',              g:poplar.keys.GO_TO_TOP),
@@ -69,6 +70,7 @@ enddef
 export def GetPinWindowHelp(): list<dict<any>>
     return [
         FormatHelp('toggle help',         g:poplar.keys.PIN_TOGGLE_HELP),
+        FormatHelp('find file with fzf',  g:poplar.keys.FZF),
         FormatHelp('switch to tree menu', g:poplar.keys.SWITCH_WINDOW_L),
         FormatHelp('exit poplar',         g:poplar.keys.EXIT),
         FormatHelp('go to top',           g:poplar.keys.GO_TO_TOP),
